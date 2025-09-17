@@ -20,7 +20,7 @@ RUN addgroup -g 1001 -S nodejs && \
 
 # 复制 package.json 并安装依赖
 COPY package*.json ./
-RUN npm ci --only=production && npm cache clean --force
+RUN npm ci --omit=dev && npm cache clean --force
 
 # 复制编译后的代码
 COPY --from=builder /app/dist ./dist
