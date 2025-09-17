@@ -1,0 +1,13 @@
+# .dockerignore
+node_modules
+npm-debug.log
+README.md
+.git
+.gitignore
+.vscode
+.nyc_output
+coverage
+dist
+*.log
+.env.local
+*.tmp

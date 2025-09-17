@@ -1,0 +1,15 @@
+# docker-compose.yml
+version: '3.8'
+
+services:
+  app:
+    build: .
+    image: nest-api:latest
+    container_name: nest-api
+    restart: unless-stopped
+    ports:
+      - "3000:3000"
+    env_file:
+      - .env.docker  # ✅ 加载 Docker 专用环境变量
+    volumes:
+      - ./data:/app/data  # 挂载数据目录

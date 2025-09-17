@@ -1,0 +1,103 @@
+# ===================================
+# NestJS API 测试文件
+# 使用 REST Client 插件运行
+# 在 VS Code 中点击 "Send Request" 即可
+# ===================================
+
+### 🌟 创建 3 个朋友（无需 Token）
+
+### 创建朋友 1 - 张三
+POST http://localhost:3000/friends
+Content-Type: application/json
+
+{
+  "name": "奈雪",
+  "age": 28,
+  "address": "北京市朝阳区",
+  "phone": "13800138001",
+  "email": "zhangsan@example.com",
+  "birthday": "1995-03-15",
+  "sex": 1,
+  "hobby": "篮球,读书",
+  "relationship": "同事",
+  "remark": "项目负责人",
+  "userId": 1,
+  "firstMeetDate": "2025-07-10",
+  "relationshipDate": "2025-07-10"
+}
+
+### 🌟 获取所有朋友
+GET http://localhost:3000/friends
+Accept: application/json
+
+### 🗑️ 删除朋友 - 张三 (ID: 1)
+DELETE http://localhost:3000/friends/1
+Accept: application/json
+
+### 创建一个自定义节日
+POST http://localhost:3000/holiday
+Content-Type: application/json
+
+{
+  "name": "测试生日",
+  "date": "2025-09-15",
+  "type": "测试数据",
+  "description": "测试生日，测试是否过生日",
+  "icon": "🧨",
+  "userId": 1
+}
+
+### 🌟 获取所有节日
+GET http://localhost:3000/holiday
+Accept: application/json
+
+
+### 创建提醒配置
+POST http://localhost:3000/remind-setting
+Content-Type: application/json
+
+{
+  "name": "生日提醒",
+  "type": "webhook",
+  "hookUrl": "https://sctapi.ftqq.com/SCT166434TryD5IIIDUbIxKa500H1bv47M.send",
+  "remindDaysInAdvance": 3,
+  "config": "{\"template\":\"birthday\",\"level\":\"info\"}",
+  "userId": 0
+}
+
+
+# ===================================
+# 节日提醒功能测试
+# 使用方式：在 VS Code 中点击 "Send Request" 按钮
+# ===================================
+
+### 🚀 手动触发节日检查（发送微信提醒）
+GET http://localhost:3000/holiday-task/check
+Accept: application/json
+
+### 🔁 刷新测试（带时间戳）
+GET http://localhost:3000/api/holidays/check?t={{%timestamp}}
+Accept: application/json
+
+# ===================================
+# 可选：带认证密钥的版本（如果你加了安全校验）
+# ===================================
+
+### 🔐 带密钥的手动检查
+GET http://localhost:3000/api/holidays/check?key=your-secret-key
+Accept: application/json
+
+
+## ===================================================================
+# 获取所有提醒日志
+### 获取所有提醒日志（分页，默认第1页，10条）
+GET http://localhost:3000/remind-log
+Accept: application/json
+
+> {%
+   client.test("✅ 获取提醒日志列表成功", function () {
+     client.assert(response.status === 200, "状态码应为 200");
+     client.assert(response.body.items !== undefined, "响应中应包含 items");
+     client.assert(Array.isArray(response.body.items), "items 应为数组");
+   });
+%}
